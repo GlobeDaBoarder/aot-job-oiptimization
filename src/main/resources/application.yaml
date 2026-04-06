@@ -4,6 +4,7 @@ spring:
   main:
     banner-mode: off
   datasource:
+    type: org.springframework.jdbc.datasource.SimpleDriverDataSource
     url: >
       jdbc:sqlserver://${SERVICE_DATABASE_HOST_PORT};
       databaseName=${SERVICE_DATABASE_NAME};
@@ -13,3 +14,5 @@ spring:
       multiSubnetFailover=true;
       authenticationScheme=JavaKerberos;
       jaasConfigurationName=${SERVICE_DATABASE_JAAS_CONFIGURATION_NAME}
+  jmx:
+    enabled: false
