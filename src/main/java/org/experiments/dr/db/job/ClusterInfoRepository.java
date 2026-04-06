@@ -1,9 +1,10 @@
 package org.experiments.dr.db.job;
 
-import org.springframework.jdbc.core.simple.JdbcClient;
-import org.springframework.stereotype.Repository;
+import jakarta.inject.Singleton;
+import org.jdbi.v3.core.Jdbi;
+import org.jdbi.v3.core.mapper.reflect.ConstructorMapper;
 
-@Repository
+@Singleton
 public class ClusterInfoRepository {
 
     private static final String CLUSTER_INFO_QUERY = """
@@ -15,15 +16,17 @@ public class ClusterInfoRepository {
                 END AS replica_role
             """;
 
-    private final JdbcClient jdbcClient;
+    private final Jdbi jdbi;
 
-    public ClusterInfoRepository(JdbcClient jdbcClient) {
-        this.jdbcClient = jdbcClient;
+    public ClusterInfoRepository(Jdbi jdbi) {
+        this.jdbi = jdbi;
     }
 
     public ClusterInfo queryClusterInfo() {
-        return jdbcClient.sql(CLUSTER_INFO_QUERY)
-                .query(ClusterInfo.class)
-                .single();
+        return jdbi.withHandle(handle ->
+                handle.createQuery(CLUSTER_INFO_QUERY)
+                        .map(ConstructorMapper.of(ClusterInfo.class))
+                        .one()
+        );
     }
 }

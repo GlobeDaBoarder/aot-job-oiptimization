@@ -3,5 +3,5 @@
 ## Build docker image
 
 ```bash
-docker build -t dr-db-job:spring-base .
+docker build -t dr-db-job:micronaut-base .
 ```

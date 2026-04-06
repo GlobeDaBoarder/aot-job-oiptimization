@@ -1,13 +1,13 @@
 package org.experiments.dr.db.job;
 
+import io.micronaut.context.event.ApplicationEventListener;
+import io.micronaut.context.event.StartupEvent;
+import jakarta.inject.Singleton;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.boot.ApplicationArguments;
-import org.springframework.boot.ApplicationRunner;
-import org.springframework.stereotype.Component;
 
-@Component
-public class ClusterInfoRunner implements ApplicationRunner {
+@Singleton
+public class ClusterInfoRunner implements ApplicationEventListener<StartupEvent> {
 
     private static final Logger log = LoggerFactory.getLogger(ClusterInfoRunner.class);
 
@@ -18,7 +18,11 @@ public class ClusterInfoRunner implements ApplicationRunner {
     }
 
     @Override
-    public void run(ApplicationArguments args) {
+    public void onApplicationEvent(StartupEvent event) {
+        run();
+    }
+
+    public void run() {
         var info = clusterInfoRepository.queryClusterInfo();
         log.info("Server: {} | Role: {}", info.serverName(), info.replicaRole());
     }

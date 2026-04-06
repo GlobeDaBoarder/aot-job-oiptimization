@@ -14,9 +14,8 @@ RUN ./mvnw clean package -DskipTests -B
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
-ARG JAR_FILE=/build/target/*.jar
 ENV JAVA_OPTIONS=""
 
-COPY --from=builder ${JAR_FILE} application.jar
+COPY --from=builder /build/target/dr-db-job.jar application.jar
 
 ENTRYPOINT ["sh", "-c", "exec java ${JAVA_OPTIONS} -jar application.jar"]

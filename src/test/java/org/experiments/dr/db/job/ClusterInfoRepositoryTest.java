@@ -1,23 +1,21 @@
 package org.experiments.dr.db.job;
 
+import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
+import jakarta.inject.Inject;
+import org.jdbi.v3.core.Jdbi;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.jdbc.test.autoconfigure.JdbcTest;
-import org.springframework.context.annotation.Import;
-import org.springframework.jdbc.core.simple.JdbcClient;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@JdbcTest
-@Import(TestcontainersConfiguration.class)
+@MicronautTest
 class ClusterInfoRepositoryTest {
 
-    @Autowired
-    JdbcClient jdbcClient;
+    @Inject
+    Jdbi jdbi;
 
     @Test
     void queryClusterInfo_returnsValidResult() {
-        ClusterInfoRepository clusterInfoRepository = new ClusterInfoRepository(jdbcClient);
+        ClusterInfoRepository clusterInfoRepository = new ClusterInfoRepository(jdbi);
 
         ClusterInfo info = clusterInfoRepository.queryClusterInfo();
 

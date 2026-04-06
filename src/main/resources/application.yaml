@@ -1,9 +1,8 @@
-spring:
+micronaut:
   application:
     name: dr-db-job
-  main:
-    banner-mode: off
-  datasource:
+datasources:
+  default:
     url: >
       jdbc:sqlserver://${SERVICE_DATABASE_HOST_PORT};
       databaseName=${SERVICE_DATABASE_NAME};

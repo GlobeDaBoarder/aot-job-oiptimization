@@ -1,5 +1,5 @@
-spring:
-  datasource:
+datasources:
+  default:
     url: jdbc:sqlserver://localhost:11433;trustServerCertificate=true
     username: ${LOCAL_MSSQL_SA_USER}
     password: ${LOCAL_MSSQL_SA_PASSWORD}

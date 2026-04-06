@@ -1,0 +1,4 @@
+datasources:
+  default:
+    url: jdbc:tc:sqlserver:2022-latest:///
+    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
