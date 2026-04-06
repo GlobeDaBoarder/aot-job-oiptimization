@@ -75,6 +75,16 @@
                         </configuration>
                     </execution>
                 </executions>
+                <configuration>
+                    <image>
+                        <name>${artifactId}:spring-aot-buildpack</name>
+                        <env>
+                            <BP_SPRING_AOT_ENABLED>true</BP_SPRING_AOT_ENABLED>
+                            <BP_JVM_AOTCACHE_ENABLED>true</BP_JVM_AOTCACHE_ENABLED>
+                            <SPRING_PROFILES_ACTIVE>build</SPRING_PROFILES_ACTIVE>
+                        </env>
+                    </image>
+                </configuration>
             </plugin>
         </plugins>
     </build>

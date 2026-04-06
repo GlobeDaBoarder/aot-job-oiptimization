@@ -1,7 +1,7 @@
 # DR DB job
 
-## Build docker image
+## Build container image (via buildpacks)
 
 ```bash
-docker build -t dr-db-job:spring-aot .
+./mvnw spring-boot:build-image
 ```

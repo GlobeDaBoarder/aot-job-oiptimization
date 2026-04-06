@@ -13,7 +13,7 @@ services:
       retries: 5
 
   dr-db-job:
-    image: dr-db-job:spring-aot
+    image: dr-db-job:spring-aot-buildpack
     deploy:
       resources:
         limits:
@@ -29,3 +29,7 @@ services:
       SPRING_DATASOURCE_URL: "jdbc:sqlserver://mssql:1433;trustServerCertificate=true"
       SPRING_DATASOURCE_USERNAME: ${LOCAL_MSSQL_SA_USER}
       SPRING_DATASOURCE_PASSWORD: ${LOCAL_MSSQL_SA_PASSWORD}
+      JAVA_TOOL_OPTIONS: "-XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:ReservedCodeCacheSize=32M"
+      BPL_JVM_THREAD_COUNT: "1"
+      BPL_JAVA_NMT_ENABLED: "false"
+
