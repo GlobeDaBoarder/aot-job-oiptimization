@@ -1,3 +1,15 @@
 spring:
   application:
     name: dr-db-job
+  main:
+    banner-mode: off
+  datasource:
+    url: >
+      jdbc:sqlserver://${SERVICE_DATABASE_HOST_PORT};
+      databaseName=${SERVICE_DATABASE_NAME};
+      encrypt=true;
+      trustServerCertificate=true;
+      integratedSecurity=true;
+      multiSubnetFailover=true;
+      authenticationScheme=JavaKerberos;
+      jaasConfigurationName=${SERVICE_DATABASE_JAAS_CONFIGURATION_NAME}

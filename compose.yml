@@ -1,0 +1,31 @@
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${LOCAL_MSSQL_SA_PASSWORD}
+    ports:
+      - "11433:1433"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -U ${LOCAL_MSSQL_SA_USER} -P ${LOCAL_MSSQL_SA_PASSWORD} -Q 'SELECT 1' -C || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  dr-db-job:
+    image: dr-db-job:spring-base
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: "128M"
+        reservations:
+          cpus: "0.25"
+          memory: "128M"
+    depends_on:
+      mssql:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: "jdbc:sqlserver://mssql:1433;trustServerCertificate=true"
+      SPRING_DATASOURCE_USERNAME: ${LOCAL_MSSQL_SA_USER}
+      SPRING_DATASOURCE_PASSWORD: ${LOCAL_MSSQL_SA_PASSWORD}

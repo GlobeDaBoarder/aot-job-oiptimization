@@ -1,0 +1,7 @@
+# DR DB job
+
+## Build docker image
+
+```bash
+docker build -t dr-db-job:spring-base .
+```
