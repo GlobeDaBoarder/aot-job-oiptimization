@@ -1,0 +1,8 @@
+datasources:
+  default:
+    url: jdbc:sqlserver://dummy:1433;databaseName=dummy;trustServerCertificate=true
+    username: sa
+    password: dummy
+    # Do not try to establish a connection during pool init
+    initialization-fail-timeout: -1
+    minimum-idle: 0
